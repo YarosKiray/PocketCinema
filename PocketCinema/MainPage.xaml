@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PocketCinema.MainPage"
+             xmlns:local="clr-namespace:PocketCinema"
+             BackgroundColor="#121212">
+
+    <Grid RowDefinitions="Auto, Auto, Auto, *">
+
+        <Label Grid.Row="0" 
+               Text="Pocket Cinema" 
+               FontSize="30" 
+               FontAttributes="Bold" 
+               TextColor="White" 
+               Padding="20,15,20,5"/>
+
+        <VerticalStackLayout Grid.Row="1" Padding="20,0" Spacing="15">
+            <SearchBar x:Name="SearchAnimeBar"
+                       Placeholder="Пошук серіалів..." 
+                       TextChanged="OnSearchTextChanged"
+                       PlaceholderColor="Gray"
+                       TextColor="White"
+                       BackgroundColor="#2D2D2D"/>
+
+            <VerticalStackLayout x:Name="ContinueWatchingBlock" IsVisible="False" Spacing="10">
+                <Label Text="Продовжити перегляд" FontSize="18" FontAttributes="Bold" TextColor="White"/>
+
+                <Frame BackgroundColor="#2D2D2D" HeightRequest="100" CornerRadius="12" Padding="10" BorderColor="Transparent">
+                    <Frame.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnContinueWatchingTapped" />
+                    </Frame.GestureRecognizers>
+
+                    <HorizontalStackLayout Spacing="15">
+                        <Image x:Name="ContinuePoster" WidthRequest="120" HeightRequest="80" Aspect="AspectFill" BackgroundColor="#3D3D3D"/>
+                        <VerticalStackLayout VerticalOptions="Center">
+                            <Label x:Name="ContinueTitle" Text="Назва серіалу" FontAttributes="Bold" TextColor="White"/>
+                            <Label x:Name="ContinueInfo" Text="Серія 5" FontSize="12" TextColor="#AAAAAA"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </Frame>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+        
+        <Label Grid.Row="2" 
+               Text="Останні оновлення" 
+               FontSize="18" 
+               FontAttributes="Bold" 
+               TextColor="White" 
+               Padding="20,15,20,5"/>
+
+        <CollectionView Grid.Row="3" 
+                ItemsSource="{Binding SeriesList}" 
+                SelectionMode="Single"
+                SelectionChanged="OnSeriesSelected"
+                Margin="15,0">
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout Orientation="Vertical" Span="2" HorizontalItemSpacing="10" VerticalItemSpacing="15"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:Series">
+                    <VerticalStackLayout Spacing="5">
+                        <Frame HeightRequest="220" 
+                               Padding="0" 
+                               CornerRadius="10" 
+                               IsClippedToBounds="True" 
+                               BorderColor="Transparent"
+                               BackgroundColor="#2D2D2D">
+                            <Image Source="{Binding PosterPath}" 
+                                   Aspect="AspectFill" 
+                                   BackgroundColor="#1A1A1A"/>
+                        </Frame>
+                        <Label Text="{Binding Title}" 
+                               TextColor="White" 
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               HorizontalTextAlignment="Center"
+                               LineBreakMode="TailTruncation"
+                               MaxLines="1"/>
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PocketCinema.LoginPage"
+             BackgroundColor="#121212"
+             NavigationPage.HasNavigationBar="False">
+    <VerticalStackLayout Padding="30" Spacing="20" VerticalOptions="Center">
+        <Label Text="PocketCinema" FontSize="36" FontAttributes="Bold" HorizontalOptions="Center" TextColor="#6200EE" Margin="0,0,0,10"/>
+        <Label Text="Вхід у систему" FontSize="22" HorizontalOptions="Center" TextColor="White" Margin="0,0,0,20"/>
+
+        <Entry x:Name="UsernameEntry" Placeholder="Ім'я користувача" PlaceholderColor="#888888" TextColor="White" BackgroundColor="#1E1E1E" HeightRequest="50"/>
+        <Entry x:Name="PasswordEntry" Placeholder="Пароль" IsPassword="True" PlaceholderColor="#888888" TextColor="White" BackgroundColor="#1E1E1E" HeightRequest="50"/>
+
+        <Button Text="Увійти" Clicked="OnLoginClicked" BackgroundColor="#6200EE" TextColor="White" CornerRadius="12" HeightRequest="55" Margin="0,15,0,0" FontSize="16" FontAttributes="Bold"/>
+
+        <HorizontalStackLayout HorizontalOptions="Center" Spacing="5" Margin="0,20,0,0">
+            <Label Text="Немає акаунту?" TextColor="#888888" VerticalOptions="Center"/>
+            <Label Text="Зареєструватися" TextColor="#6200EE" TextDecorations="Underline" VerticalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnRegisterTapped"/>
+                </Label.GestureRecognizers>
+            </Label>
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PocketCinema.SeriesDetailsPage"
+             xmlns:local="clr-namespace:PocketCinema"
+             BackgroundColor="#121212"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="0,0,0,30">
+
+            <Image Source="{Binding PosterPath}" 
+                   HeightRequest="450" 
+                   Aspect="AspectFill" 
+                   BackgroundColor="#1A1A1A"/>
+
+            <VerticalStackLayout Padding="20,10" Spacing="15">
+
+                <Label Text="{Binding Title}" 
+                       FontSize="26" 
+                       FontAttributes="Bold" 
+                       TextColor="White" />
+
+                <Label Text="Екшен, Сьонен • 2024" 
+                       FontSize="14" 
+                       TextColor="#AAAAAA" />
+
+                <Button Text="▶ Дивитися" 
+                        BackgroundColor="#6200EE" 
+                        TextColor="White" 
+                        CornerRadius="10" 
+                        HeightRequest="55" 
+                        FontAttributes="Bold" 
+                        FontSize="16"
+                        Margin="0,10"
+                        Clicked="OnWatchClicked"/>
+
+                <Label Text="Опис" 
+                       FontSize="18" 
+                       FontAttributes="Bold" 
+                       TextColor="White" 
+                       Margin="0,10,0,0"/>
+
+                <Label Text="Серій" FontSize="18" FontAttributes="Bold" TextColor="White" Margin="0,10" />
+                <CollectionView x:Name="EpisodesList" 
+                                SelectionMode="Single" 
+                                SelectionChanged="OnEpisodeSelected"
+                                HeightRequest="300">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Frame BackgroundColor="#1E1E1E" Margin="0,5" Padding="10" HasShadow="False">
+                                <HorizontalStackLayout Spacing="15">
+                                    <Label Text="{Binding EpisodeNumber}" TextColor="#6200EE" FontAttributes="Bold" VerticalOptions="Center"/>
+                                    <Label Text="{Binding Title}" TextColor="White" VerticalOptions="Center"/>
+                                </HorizontalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Label Text="{Binding Description}" 
+                       FontSize="14" 
+                       TextColor="#CCCCCC" 
+                       LineHeight="1.3" />
+
+                <VerticalStackLayout Spacing="10" Margin="0,20,0,0">
+                    <Label Text="Мій статус:" FontAttributes="Bold" TextColor="White" />
+                    <Picker x:Name="StatusPicker" Title="Оберіть статус" TitleColor="Gray" TextColor="White">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Не дивився</x:String>
+                                <x:String>Дивлюсь</x:String>
+                                <x:String>В планах</x:String>
+                                <x:String>Переглянуто</x:String>
+                                <x:String>Кинуто</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+
+                    <Label Text="Моя оцінка:" FontAttributes="Bold" TextColor="White" Margin="0,10,0,0" />
+                    <HorizontalStackLayout Spacing="10">
+                        <Slider x:Name="RatingSlider" Minimum="0" Maximum="10" WidthRequest="200" />
+                        <Label Text="{Binding Source={x:Reference RatingSlider}, Path=Value, StringFormat='{0:F1}'}" TextColor="White" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+
+                    <Button Text="Зберегти зміни" 
+                            Clicked="OnSaveClicked" 
+                            BackgroundColor="#512BD4" 
+                            TextColor="White" 
+                            CornerRadius="8" 
+                            Margin="0,10,0,0"/>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

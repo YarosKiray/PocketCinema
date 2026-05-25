@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PocketCinema.MyListPage"
+             BackgroundColor="#121212"
+             Title="Мій список">
+
+    <Grid>
+        <VerticalStackLayout x:Name="GuestView" VerticalOptions="Center" HorizontalOptions="Center" Spacing="15" IsVisible="False">
+            <Label Text="🔒" FontSize="50" HorizontalOptions="Center"/>
+            <Label Text="Список порожній" FontSize="22" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+            <Label Text="Увійдіть у свій акаунт, щоб зберігати сюди аніме." TextColor="#AAAAAA" HorizontalTextAlignment="Center" Margin="20,0"/>
+            <Button Text="🔑 Увійти" Clicked="OnLoginClicked" BackgroundColor="#6200EE" TextColor="White" CornerRadius="12" HeightRequest="50" WidthRequest="200" Margin="0,15,0,0"/>
+        </VerticalStackLayout>
+
+        <Grid x:Name="UserView" RowDefinitions="Auto, Auto, *" IsVisible="False">
+
+            <Label Grid.Row="0" Text="Мої серіали" FontSize="24" FontAttributes="Bold" TextColor="White" Padding="20,20,20,10"/>
+
+            <ScrollView Grid.Row="1" Orientation="Horizontal" HorizontalScrollBarVisibility="Never" Padding="20,0,20,15">
+                <HorizontalStackLayout Spacing="10">
+                    <Button Text="Всі" BackgroundColor="#6200EE" TextColor="White" CornerRadius="20" HeightRequest="40" Padding="15,0" Clicked="OnFilterClicked"/>
+                    <Button Text="Дивлюсь" BackgroundColor="#2C2C2C" TextColor="White" CornerRadius="20" HeightRequest="40" Padding="15,0" Clicked="OnFilterClicked"/>
+                    <Button Text="В планах" BackgroundColor="#2C2C2C" TextColor="White" CornerRadius="20" HeightRequest="40" Padding="15,0" Clicked="OnFilterClicked"/>
+                    <Button Text="Переглянуто" BackgroundColor="#2C2C2C" TextColor="White" CornerRadius="20" HeightRequest="40" Padding="15,0" Clicked="OnFilterClicked"/>
+                    <Button Text="Кинуто" BackgroundColor="#2C2C2C" TextColor="White" CornerRadius="20" HeightRequest="40" Padding="15,0" Clicked="OnFilterClicked"/>
+                </HorizontalStackLayout>
+            </ScrollView>
+
+            <RefreshView Grid.Row="2" x:Name="ListRefreshView" Refreshing="OnRefreshRequested">
+                <CollectionView x:Name="MySeriesList" Margin="20,0" SelectionMode="Single" SelectionChanged="OnSeriesSelected">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="100, *" Padding="0,0,0,15">
+                                <Frame Grid.Column="0" CornerRadius="10" Padding="0" IsClippedToBounds="True" BackgroundColor="#1A1A1A" HeightRequest="140">
+                                    <Image Source="{Binding PosterUrl}" Aspect="AspectFill" />
+                                </Frame>
+
+                                <VerticalStackLayout Grid.Column="1" Padding="15,5,0,0" Spacing="5">
+                                    <Label Text="{Binding title}" FontSize="18" FontAttributes="Bold" TextColor="White" MaxLines="2" LineBreakMode="TailTruncation"/>
+
+                                    <HorizontalStackLayout Spacing="5">
+                                        <Label Text="Статус:" FontSize="14" TextColor="#888888" />
+                                        <Label Text="{Binding status}" FontSize="14" TextColor="#6200EE" FontAttributes="Bold"/>
+                                    </HorizontalStackLayout>
+
+                                    <HorizontalStackLayout Spacing="5" Margin="0,5,0,0">
+                                        <Label Text="Оцінка:" FontSize="14" TextColor="#888888"/>
+                                        <Label Text="{Binding rating, StringFormat='{0:F1}/10'}" FontSize="14" TextColor="Gold" FontAttributes="Bold"/>
+                                    </HorizontalStackLayout>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </RefreshView>
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PocketCinema.EditProfilePage"
+             BackgroundColor="#121212"
+             Title="Редагувати профіль">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <Label Text="Зміна даних користувача" FontSize="20" FontAttributes="Bold" TextColor="White" Margin="0,10,0,10"/>
+
+        <VerticalStackLayout Spacing="5">
+            <Label Text="Ім'я" TextColor="#AAAAAA" FontSize="14" />
+            <Entry x:Name="NameEntry" Text="Kiraй" TextColor="White" BackgroundColor="#1E1E1E" HeightRequest="50" Margin="0,0,0,10"/>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Spacing="5">
+            <Label Text="Місто" TextColor="#AAAAAA" FontSize="14" />
+            <Entry x:Name="CityEntry" Text="Кременчук, Україна" TextColor="White" BackgroundColor="#1E1E1E" HeightRequest="50" Margin="0,0,0,20"/>
+        </VerticalStackLayout>
+
+        <Button Text="💾 Зберегти зміни" Clicked="OnSaveClicked" BackgroundColor="#6200EE" TextColor="White" CornerRadius="12" HeightRequest="55" FontSize="16"/>
+
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PocketCinema.SchedulePage"
+             BackgroundColor="#121212"
+             Title="Розклад виходу">
+
+    <Grid RowDefinitions="Auto, *">
+
+        <ScrollView Grid.Row="0" Orientation="Horizontal" HorizontalScrollBarVisibility="Never" Padding="15,15,15,10">
+            <HorizontalStackLayout Spacing="8">
+                <Button x:Name="BtnПН" Text="ПН" Clicked="OnDayClicked" BackgroundColor="#2C2C2C" TextColor="White" CornerRadius="20" WidthRequest="60" HeightRequest="40"/>
+                <Button x:Name="BtnВТ" Text="ВТ" Clicked="OnDayClicked" BackgroundColor="#2C2C2C" TextColor="White" CornerRadius="20" WidthRequest="60" HeightRequest="40"/>
+                <Button x:Name="BtnСР" Text="СР" Clicked="OnDayClicked" BackgroundColor="#2C2C2C" TextColor="White" CornerRadius="20" WidthRequest="60" HeightRequest="40"/>
+                <Button x:Name="BtnЧТ" Text="ЧТ" Clicked="OnDayClicked" BackgroundColor="#6200EE" TextColor="White" CornerRadius="20" WidthRequest="60" HeightRequest="40"/>
+                <Button x:Name="BtnПТ" Text="ПТ" Clicked="OnDayClicked" BackgroundColor="#2C2C2C" TextColor="White" CornerRadius="20" WidthRequest="60" HeightRequest="40"/>
+                <Button x:Name="BtnСБ" Text="СБ" Clicked="OnDayClicked" BackgroundColor="#2C2C2C" TextColor="White" CornerRadius="20" WidthRequest="60" HeightRequest="40"/>
+                <Button x:Name="BtnНД" Text="НД" Clicked="OnDayClicked" BackgroundColor="#2C2C2C" TextColor="White" CornerRadius="20" WidthRequest="60" HeightRequest="40"/>
+            </HorizontalStackLayout>
+        </ScrollView>
+
+        <Grid Grid.Row="1" Padding="15,0">
+
+            <Label x:Name="EmptyLabel" Text="📆 У цей день немає релізів" TextColor="#888888" FontSize="16" HorizontalOptions="Center" VerticalOptions="Center" IsVisible="False"/>
+
+            <CollectionView x:Name="ScheduleList" SelectionMode="None">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="12"/>
+                </CollectionView.ItemsLayout>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame BackgroundColor="#1E1E1E" CornerRadius="12" Padding="8" BorderColor="Transparent">
+                            <Grid ColumnDefinitions="80, *" ColumnSpacing="15">
+
+                                <Frame Grid.Column="0" CornerRadius="8" Padding="0" IsClippedToBounds="True" HeightRequest="100" WidthRequest="80">
+                                    <Image Source="{Binding PosterUrl}" Aspect="AspectFill"/>
+                                </Frame>
+
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="5">
+                                    <Label Text="{Binding title}" FontSize="18" FontAttributes="Bold" TextColor="White" MaxLines="2" LineBreakMode="TailTruncation"/>
+                                    <Label Text="Нова серія вже сьогодні!" FontSize="13" TextColor="#6200EE" FontAttributes="Bold"/>
+                                </VerticalStackLayout>
+
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+    </Grid>
+</ContentPage>
